@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: db-resolver-service
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  datasource:
+    # For testing with H2 in-memory database
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+    # For MySQL (uncomment to use)
+    # url: jdbc:mysql://localhost:3306/resolver_db
+    # driver-class-name: com.mysql.cj.jdbc.Driver
+    # username: root
+    # password: your-password
+
+    # For PostgreSQL (uncomment to use)
+    # url: jdbc:postgresql://localhost:5432/resolver_db
+    # driver-class-name: org.postgresql.Driver
+    # username: postgres
+    # password: your-password
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8088
+  servlet:
+    context-path: /
+
+logging:
+  level:
+    root: INFO
+    com.forms.resolver.db: DEBUG
+    org.springframework.web: DEBUG
